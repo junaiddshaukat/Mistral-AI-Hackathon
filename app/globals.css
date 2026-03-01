@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #09090b;
+  --foreground: #fafafa;
 }
 
 @theme inline {
@@ -12,15 +12,129 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Pulse animation for recording */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+/* Message slide-in animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Score color utilities */
+.score-excellent { color: #22c55e; }
+.score-good { color: #84cc16; }
+.score-average { color: #eab308; }
+.score-poor { color: #ef4444; }
+
+/* ─── Orb Animations ─── */
+@keyframes waveBar {
+  0% { transform: scaleY(0.5); }
+  100% { transform: scaleY(1.6); }
+}
+
+.orb-ring-1 {
+  border: 1px solid rgba(139, 92, 246, 0.12);
+  animation: orbRing 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.orb-ring-2 {
+  border: 1px solid rgba(139, 92, 246, 0.08);
+  animation: orbRing 2.4s cubic-bezier(0.4, 0, 0.2, 1) 0.8s infinite;
+}
+
+@keyframes orbRing {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+  100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+}
+
+.orb-breathe {
+  border: 1px solid rgba(168, 85, 247, 0.06);
+  animation: orbBreathe 3s ease-in-out infinite;
+}
+
+@keyframes orbBreathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.08; }
+}
+
+.orb-spin {
+  border: 2px solid transparent;
+  border-top-color: rgba(251, 191, 36, 0.25);
+  animation: orbSpin 1.2s linear infinite;
+}
+
+@keyframes orbSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ─── Mobile Responsive ─── */
+@media (max-width: 640px) {
+  /* Landing page hero */
+  h1 { font-size: clamp(1.6rem, 7vw, 2.4rem) !important; }
+
+  /* Tighter padding on small screens */
+  main { padding-left: 1rem !important; padding-right: 1rem !important; }
+
+  /* Quick templates 2-col on mobile */
+  .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Session orb scales down */
+  .orb-ring-1 { width: 240px !important; height: 240px !important; }
+  .orb-ring-2 { width: 200px !important; height: 200px !important; }
+}
+
+/* Safe area for notch / dynamic island */
+@supports (padding-top: env(safe-area-inset-top)) {
+  header { padding-top: calc(0.75rem + env(safe-area-inset-top)); }
+  footer { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+
+/* No text selection on interactive elements */
+button, [role="button"] { -webkit-user-select: none; user-select: none; }
+
+/* Smooth scrolling */
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+/* line-clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
